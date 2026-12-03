@@ -4,228 +4,1004 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2/A Books Website</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="Images/logo.jpeg">
+
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --surface-card: #FFFFFF;
+            --surface-dark: #111827;
+            --surface-dark-card: #1F2937;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --accent: #FACC15;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --border-light: #E2E8F0;
+        }
+
+        * {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text-dark) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), #1E40AF);
+            color: #FFFFFF;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        .navbar-custom .nav-link {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.45rem 0.85rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--primary);
+            background-color: #EFF6FF;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 62vh;
+            display: flex;
+            align-items: center;
+            padding: 5rem 0 4.5rem;
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(37, 99, 235, 0.78)),
+                url("Images/Chalkboard School Doodle Pattern.png") center / cover no-repeat;
+            color: #FFFFFF;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            color: #F8FAFC;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .credits-pill {
+            display: inline-block;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            padding: 0.55rem 1.25rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .credits-pill span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .search-wrapper {
+            max-width: 720px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 0.5rem;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+        }
+
+        .search-wrapper .form-control {
+            border: none;
+            box-shadow: none;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+        }
+
+        .search-wrapper .form-control:focus {
+            box-shadow: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #F8FAFC;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 0.35rem 0.95rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--text-dark);
+            border-color: var(--accent);
+        }
+
+        section[id] {
+            scroll-margin-top: 72px;
+        }
+
+        .section-light {
+            background-color: var(--bg-page);
+            padding: 4.5rem 0;
+        }
+
+        .section-dark {
+            background-color: var(--surface-dark);
+            color: #FFFFFF;
+            padding: 4.5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.75rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 0.65rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 68px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 999px;
+        }
+
+
+        .book-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 1.35rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            color: var(--text-dark);
+        }
+
+        .section-dark .book-card {
+            background-color: var(--surface-dark-card);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+            color: #F8FAFC;
+        }
+
+        .book-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 38px rgba(15, 23, 42, 0.14);
+            border-color: var(--primary);
+        }
+
+        .section-dark .book-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .subject-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: #EFF6FF;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .section-dark .subject-icon-box {
+            background-color: rgba(37, 99, 235, 0.22);
+            color: #93C5FD;
+        }
+
+
+        .status-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-interactive {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .badge-answered {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .badge-unanswered {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge-student {
+            background-color: #F3E8FF;
+            color: #6B21A8;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+        }
+
+        .book-image-wrap {
+            width: 100%;
+            height: 185px;
+            background-color: #F1F5F9;
+            border-radius: 12px;
+            padding: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1.15rem;
+        }
+
+        .section-dark .book-image-wrap {
+            background-color: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .book-image-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover .book-image-wrap img {
+            transform: scale(1.04);
+        }
+
+        .btn-open-book {
+            width: 100%;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.62rem 1.2rem;
+            border-radius: 10px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-open-book:hover {
+            background-color: var(--primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+
+        #noResultsMessage {
+            display: none;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+
+        footer {
+            background-color: #0B1120;
+            color: #94A3B8;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 0;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+
+        #backToTop {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 990;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        #backToTop:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h2>Welcome to 2/A Books Website</h2>
-        <nav class="navigation">
-            <a href="#english">English</a>
-            <a href="#arabic">Arabic</a>
-            <a href="#science">Science</a>
-            <a href="#social">Social</a>
-            <a href="#math">Math</a>
-            <a href="#ict">Ict</a>
-            <a href="#religion">Religion</a>
-        </nav>
+
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon"><i class="bi bi-book-half"></i></span>
+                <span>Welcome to 2/A Books Website</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+                <ul class="navbar-nav gap-1 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#english">English</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#arabic">Arabic</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#science">Science</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#social">Social Studies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#math">Math</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ict">Ict</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#religion">Religion</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-9">
+                    <div class="hero-badge">
+                        <i class="bi bi-mortarboard-fill text-warning"></i>
+                        <span>Prep 2 &bull; Term 1 Digital Library</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Welcome to our <br><span>2/A Books Website</span>
+                    </h1>
+
+                    <p class="credits-pill">
+                        Made by: <span>Ivan Michael &amp; Johnny Ayman</span>
+                    </p>
+
+                    <div class="search-wrapper d-flex align-items-center">
+                        <span class="ps-3 text-muted"><i class="bi bi-search fs-5"></i></span>
+                        <input type="text" id="bookSearchInput" class="form-control" placeholder="Search books by title or subject (e.g. English, المعاصر, Assessment, Science)..." aria-label="Search books">
+                        <button type="button" id="clearSearchBtn" class="btn btn-light rounded-3 px-3 fw-semibold d-none">Clear</button>
+                    </div>
+
+                    <div class="filter-pills" id="statusFilterGroup">
+                        <button type="button" class="filter-btn active" data-filter="all">All Books (14)</button>
+                        <button type="button" class="filter-btn" data-filter="interactive">Interactive</button>
+                        <button type="button" class="filter-btn" data-filter="answered">Answered / محلول</button>
+                        <button type="button" class="filter-btn" data-filter="unanswered">Unanswered / مش محلول</button>
+                        <button type="button" class="filter-btn" data-filter="student">Student Books / كتاب الطالب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
- <section class="main">
-    <div class="hero-content">
-        <h2><br><span>Welcome to our 2/A Books Website</span></h2>
-        <p class="credits">Made by: <span>Ivan Michael &amp; Johnny Ayman</span></p>
+
+
+    <div id="noResultsMessage" class="container">
+        <div class="p-5 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 520px;">
+            <i class="bi bi-journal-x fs-1 text-primary mb-3 d-block"></i>
+            <h4 class="fw-bold">No matching books found</h4>
+            <p class="text-muted mb-3">Try searching with a different English or Arabic keyword, or reset the active filter.</p>
+            <button type="button" id="resetAllFiltersBtn" class="btn btn-primary px-4 rounded-3 fw-semibold">Show All Books</button>
+        </div>
     </div>
-</section>
-        <section class = 'cards' id="english">
-        <div class="content">
-            <h2 class="title"> English</h2>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Assessment  book answered interactive</h3>
-                    <a href="Books/Ol/G8 Proformance & Assessments English Interactive.html"><b>Open</b></a>
-                </div>
-                <div class="image"><img src="Images/Screenshot 2026-11-22 230315.png" alt=""></div>
-            </div>
-                     <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Student book unit 4 answered interactive</h3>
-                    <a href="Books/Ol/Unit_4___Art_and_Expression__book_pages___answers__interactive.html"><b>Open</b></a>
-                </div>
-                <div class="image"><img src="Images/English sb.png" alt=""></div>
-            </div>
-                     <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Student book unit 5 answered interactive</h3>
-                    <a href="Books/Ol/Unit 5 – Around the World (book pages + answers) interactive.html"><b>Open</b></a>
-                </div>
-                <div class="image"><img src="Images/English sb.png" alt=""></div>
-            </div>
-        </div>
 
-    </section>
-    <section class="arabic" id="arabic">
-        <div class="arabic-content"> 
-            <h2 class="title">Arabic</h2>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>كتاب التقييمات محلول</h3>
-                    <a href="Books/Arabic/إجابة-كتاب-التقييمات-والأداءات-للصف-الثاني-الإعدادي-الترم-الأول-كاملا.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Arabic as.png""></div>
+
+    <section class="section-light subject-section" id="english" data-subject="English">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">English</h2>
             </div>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="interactive" data-search="english assessment book answered interactive">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-code"></i></span>
+                                <span class="status-badge badge-interactive"><i class="bi bi-lightning-charge-fill me-1"></i>Interactive</span>
+                            </div>
+                            <h3 class="book-title">Assessment book answered interactive</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Screenshot 2026-11-22 230315.png" alt="Assessment book answered interactive" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=English+Assessment';">
+                            </div>
+                            <a href="Books/Ol/G8 Proformance & Assessments English Interactive.html" class="btn-open-book">
+                                <span>Open</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="info">
-                    <h3>كتاب التقييمات مش محلول</h3>
-                    <a href="Books/Arabic/Arabic_prep2_t1_Assmt.pdf"><b>افتح</b></a>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="interactive" data-search="english student book unit 4 answered interactive">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-code"></i></span>
+                                <span class="status-badge badge-interactive"><i class="bi bi-lightning-charge-fill me-1"></i>Interactive</span>
+                            </div>
+                            <h3 class="book-title">Student book unit 4 answered interactive</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/English sb.png" alt="Student book unit 4 answered interactive" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=English+Unit+4';">
+                            </div>
+                            <a href="Books/Ol/Unit_4___Art_and_Expression__book_pages___answers__interactive.html" class="btn-open-book">
+                                <span>Open</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="image"><img src="Images/Arabic as.png""></div>
-            </div>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="interactive" data-search="english student book unit 5 answered interactive">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-code"></i></span>
+                                <span class="status-badge badge-interactive"><i class="bi bi-lightning-charge-fill me-1"></i>Interactive</span>
+                            </div>
+                            <h3 class="book-title">Student book unit 5 answered interactive</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/English sb.png" alt="Student book unit 5 answered interactive" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=English+Unit+5';">
+                            </div>
+                            <a href="Books/Ol/Unit 5 – Around the World (book pages + answers) interactive.html" class="btn-open-book">
+                                <span>Open</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="info">
-                    <h3>كتاب الطالب مش محلول</h3>
-                    <a href="Books/Arabic/Arabic_language_prep2_t1.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Arabic sb.png" alt=""></div>
-            </div>
-        </div>
-                 
-    </section>
-    <section class="science" id="science">
-        <div class="content"> 
-            <h2 class="title">Science</h2>
-             <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Assessment  book answered</h3>
-                    <a href="Books/Science/Prep.2 - Term 1 - Model Answers 2027.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Science assmenet book.png"></div>
-            </div>
-             <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Assessment  book not answered</h3>
-                    <a href="Books/Science/Science_en_prep2_t1_Assmt.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Science assmenet book.png"></div>
-            </div>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>Elmoasser book science 2027</h3>
-                    <a href="Books/Science/المعاصر_ساينس_2_اعدادي_ترم_1_.ذاكرولي.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Elmoasser science.png"></div>
-            </div>
-        </div>
-    </section>
-    <section class="social" id="social">
-        <div class="arabic-content"> 
-            <h2 class="title">Social Studies</h2>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>كتاب التقييمات مش محلول</h3>
-                    <a href="Books/Social/🌏2️⃣ إعدادي 📙 تقييمات الوزارة.. دراسات ترم ١-٢٠٢٧.. مستر-رضا نصار ـ عاشق لغة الضاد.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Social as.png"></div>
-            </div>
-             <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>كتاب الطالب</h3>
-                    <a href="Books/Social/Social_studies_prep2_t1.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Social sb.png"></div>
             </div>
         </div>
     </section>
-    <section class="math" id="math">
-        <div class="content">
-            <h2 class="title">Math</h2> 
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
+
+    <!-- Arabic Section -->
+    <section class="section-dark subject-section" id="arabic" data-subject="Arabic">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-white">Arabic</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="answered" data-search="arabic كتاب التقييمات محلول عربي">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-book-open"></i></span>
+                                <span class="status-badge badge-answered" dir="rtl"><i class="bi bi-check-circle-fill me-1"></i>محلول</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب التقييمات محلول</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Arabic as.png" alt="كتاب التقييمات محلول" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=Arabic+Assessment';">
+                            </div>
+                            <a href="Books/Arabic/إجابة-كتاب-التقييمات-والأداءات-للصف-الثاني-الإعدادي-الترم-الأول-كاملا.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="info">
-                    <h3>Assessment  book not answered</h3>
-                    <a href="Books/Math/Math_en_prep2_t1_Assmt.pdf"><b>افتح</b></a>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="unanswered" data-search="arabic كتاب التقييمات مش محلول عربي">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-book-open"></i></span>
+                                <span class="status-badge badge-unanswered" dir="rtl"><i class="bi bi-pencil-square me-1"></i>مش محلول</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب التقييمات مش محلول</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Arabic as.png" alt="كتاب التقييمات مش محلول" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=Arabic+Assessment';">
+                            </div>
+                            <a href="Books/Arabic/Arabic_prep2_t1_Assmt.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="image"><img src="Images/Math as.png""></div>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="arabic كتاب الطالب مش محلول عربي">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-book-open"></i></span>
+                                <span class="status-badge badge-student" dir="rtl"><i class="bi bi-journal-text me-1"></i>كتاب الطالب</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب الطالب مش محلول</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Arabic sb.png" alt="كتاب الطالب مش محلول" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=Arabic+Student+Book';">
+                            </div>
+                            <a href="Books/Arabic/Arabic_language_prep2_t1.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-    <section class="ict" id="ict">
-        <div class="arabic-content">
-            <h2 class="title">Ict</h2> 
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
+
+
+    <section class="section-light subject-section" id="science" data-subject="Science">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Science</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="answered" data-search="science assessment book answered model answers">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-flask"></i></span>
+                                <span class="status-badge badge-answered"><i class="bi bi-check-circle-fill me-1"></i>Answered</span>
+                            </div>
+                            <h3 class="book-title">Assessment book answered</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Science assmenet book.png" alt="Assessment book answered" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Science+Answered';">
+                            </div>
+                            <a href="Books/Science/Prep.2 - Term 1 - Model Answers 2027.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="info">
-                    <h3>Student book</h3>
-                    <a href="Books/Ict/ICT_EN_Prp2_Tr1_compressed.pdf"><b>Open</b></a>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="unanswered" data-search="science assessment book not answered">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-flask"></i></span>
+                                <span class="status-badge badge-unanswered"><i class="bi bi-pencil-square me-1"></i>Not Answered</span>
+                            </div>
+                            <h3 class="book-title">Assessment book not answered</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Science assmenet book.png" alt="Assessment book not answered" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Science+Assessment';">
+                            </div>
+                            <a href="Books/Science/Science_en_prep2_t1_Assmt.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="image"><img src="Images/Ict sb.png""></div>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="science elmoasser book science 2027 المعاصر ساينس">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-atom"></i></span>
+                                <span class="status-badge badge-student"><i class="bi bi-star-fill me-1"></i>Elmoasser 2027</span>
+                            </div>
+                            <h3 class="book-title">Elmoasser book science 2027</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Elmoasser science.png" alt="Elmoasser book science 2027" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Elmoasser+Science';">
+                            </div>
+                            <a href="Books/Science/المعاصر_ساينس_2_اعدادي_ترم_1_.ذاكرولي.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-    <section class="religion" id="religion">
-        <div class="content"> 
-            <h2 class="title">Religion</h2>
-             <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="info">
-                    <h3>كتاب الطالب دين مسيحي </h3>
-                    <a href="Books/Religion/Cristian_religion_prep2_t1.pdf"><b>افتح</b></a>
-                </div>
-                <div class="image"><img src="Images/Christian sb.png"></div>
+
+
+    <section class="section-dark subject-section" id="social" data-subject="Social Studies">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-white">Social Studies</h2>
             </div>
-            <div class ="card">
-                <div class="icon">
-                    <i class="fas fa-code"></i>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="unanswered" data-search="social studies كتاب التقييمات مش محلول دراسات">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-globe-africa"></i></span>
+                                <span class="status-badge badge-unanswered" dir="rtl"><i class="bi bi-pencil-square me-1"></i>مش محلول</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب التقييمات مش محلول</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Social as.png" alt="كتاب التقييمات مش محلول" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=Social+Assessment';">
+                            </div>
+                            <a href="Books/Social/🌏2️⃣ إعدادي 📙 تقييمات الوزارة.. دراسات ترم ١-٢٠٢٧.. مستر-رضا نصار ـ عاشق لغة الضاد.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="info">
-                    <h3>كتاب الطالب دين اسلامي </h3>
-                    <a href="Books/Religion/Islamic_religion_prep2_t1.pdf"><b>افتح</b></a>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="social studies كتاب الطالب دراسات">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-globe-africa"></i></span>
+                                <span class="status-badge badge-student" dir="rtl"><i class="bi bi-journal-text me-1"></i>كتاب الطالب</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب الطالب</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Social sb.png" alt="كتاب الطالب" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=Social+Student+Book';">
+                            </div>
+                            <a href="Books/Social/Social_studies_prep2_t1.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="image"><img src="Images/Islamic sb.png"></div>
             </div>
         </div>
     </section>
+
+
+    <section class="section-light subject-section" id="math" data-subject="Math">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Math</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="unanswered" data-search="math assessment book not answered">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-square-root-alt"></i></span>
+                                <span class="status-badge badge-unanswered"><i class="bi bi-pencil-square me-1"></i>Not Answered</span>
+                            </div>
+                            <h3 class="book-title">Assessment book not answered</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Math as.png" alt="Assessment book not answered" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Math+Assessment';">
+                            </div>
+                            <a href="Books/Math/Math_en_prep2_t1_Assmt.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-dark subject-section" id="ict" data-subject="Ict">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-white">Ict</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="ict student book">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-laptop-code"></i></span>
+                                <span class="status-badge badge-student"><i class="bi bi-journal-text me-1"></i>Student Book</span>
+                            </div>
+                            <h3 class="book-title">Student book</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Ict sb.png" alt="Student book" onerror="this.onerror=null;this.src='https://placehold.co/400x260/1F2937/FACC15?text=ICT+Student+Book';">
+                            </div>
+                            <a href="Books/Ict/ICT_EN_Prp2_Tr1_compressed.pdf" class="btn-open-book">
+                                <span>Open</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-light subject-section" id="religion" data-subject="Religion">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Religion</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="religion christian كتاب الطالب دين مسيحي">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-book"></i></span>
+                                <span class="status-badge badge-student" dir="rtl"><i class="bi bi-journal-text me-1"></i>كتاب الطالب</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب الطالب دين مسيحي</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Christian sb.png" alt="كتاب الطالب دين مسيحي" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Christian+Religion';">
+                            </div>
+                            <a href="Books/Religion/Cristian_religion_prep2_t1.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 book-item" data-category="student" data-search="religion islamic كتاب الطالب دين اسلامي">
+                    <div class="book-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="subject-icon-box"><i class="fas fa-book"></i></span>
+                                <span class="status-badge badge-student" dir="rtl"><i class="bi bi-journal-text me-1"></i>كتاب الطالب</span>
+                            </div>
+                            <h3 class="book-title text-end" dir="rtl">كتاب الطالب دين اسلامي</h3>
+                        </div>
+                        <div>
+                            <div class="book-image-wrap">
+                                <img src="Images/Islamic sb.png" alt="كتاب الطالب دين اسلامي" onerror="this.onerror=null;this.src='https://placehold.co/400x260/EFF6FF/1D4ED8?text=Islamic+Religion';">
+                            </div>
+                            <a href="Books/Religion/Islamic_religion_prep2_t1.pdf" class="btn-open-book" dir="rtl">
+                                <span>افتح</span>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 text-white fw-semibold">2/A Books Website</p>
+            <p class="mb-0 small">Made by: <strong>Ivan Michael &amp; Johnny Ayman</strong></p>
+        </div>
+    </footer>
+
+
+    <button type="button" id="backToTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up fs-5"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
     <script>
-        const pdfViewerUrl = 'https://mozilla.github.io/pdf.js/web/viewer.html';
-        const pdfFilesBaseUrl = 'https://media.githubusercontent.com/media/ivanmichael054-a11y/2-A-s-books-website/main/';
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('bookSearchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const resetAllFiltersBtn = document.getElementById('resetAllFiltersBtn');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const bookItems = document.querySelectorAll('.book-item');
+            const subjectSections = document.querySelectorAll('.subject-section');
+            const noResultsMessage = document.getElementById('noResultsMessage');
+            const backToTopBtn = document.getElementById('backToTop');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const navbarCollapse = document.getElementById('mainNavbar');
 
-        document.querySelectorAll('a[href$=".pdf"]').forEach((link) => {
-            const filePath = link.getAttribute('href')
-                .split('/')
-                .map((segment) => encodeURIComponent(segment))
-                .join('/');
-            const fileUrl = new URL(filePath, pdfFilesBaseUrl).href;
+            let activeCategory = 'all';
 
-            link.href = `${pdfViewerUrl}?file=${encodeURIComponent(fileUrl)}`;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
+
+            function filterBooks() {
+                const query = searchInput.value.trim().toLowerCase();
+                clearSearchBtn.classList.toggle('d-none', query.length === 0);
+
+                let totalVisible = 0;
+
+                subjectSections.forEach(section => {
+                    const itemsInSection = section.querySelectorAll('.book-item');
+                    let sectionVisibleCount = 0;
+
+                    itemsInSection.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        const searchText = item.getAttribute('data-search').toLowerCase();
+
+                        const matchesCategory = (activeCategory === 'all') || (category === activeCategory);
+                        const matchesSearch = (query === '') || searchText.includes(query);
+
+                        if (matchesCategory && matchesSearch) {
+                            item.classList.remove('d-none');
+                            sectionVisibleCount++;
+                            totalVisible++;
+                        } else {
+                            item.classList.add('d-none');
+                        }
+                    });
+
+
+                    section.classList.toggle('d-none', sectionVisibleCount === 0);
+                });
+
+                noResultsMessage.style.display = totalVisible === 0 ? 'block' : 'none';
+            }
+
+
+            searchInput.addEventListener('input', filterBooks);
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                filterBooks();
+                searchInput.focus();
+            });
+
+            resetAllFiltersBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                activeCategory = 'all';
+                filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === 'all'));
+                filterBooks();
+            });
+
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.filter;
+                    filterBooks();
+                });
+            });
+
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+
+            window.addEventListener('scroll', () => {
+                backToTopBtn.style.display = window.scrollY > 350 ? 'flex' : 'none';
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
         });
     </script>
 </body>
